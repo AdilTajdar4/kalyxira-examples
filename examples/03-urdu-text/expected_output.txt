@@ -1,0 +1,17 @@
+اردو زبان پاکستان کی قومی زبان ہے۔ اردو میں لکھنا آسان ہے، اور اردو سب سمجھتے ہیں۔
+Words: 17
+["اردو", "زبان", "پاکستان", "کی", "قومی", "زبان", "ہے", "اردو", "میں", "لکھنا", "آسان", "ہے", "اور", "اردو", "سب", "سمجھتے", "ہیں"]
+Word frequency:
+{اردو: 3, زبان: 2, ہے: 2, پاکستان: 1, کی: 1, قومی: 1, میں: 1, لکھنا: 1, آسان: 1, اور: 1, سب: 1, سمجھتے: 1, ہیں: 1}
+Top keywords:
+["اردو", "زبان", "پاکستان"]
+Lines containing دارالحکومت:
+["لاہور پنجاب کا دارالحکومت ہے", "اسلام آباد پاکستان کا دارالحکومت ہے"]
+Lines containing Karachi:
+["Karachi is the largest city of Pakistan"]
+Similarity (Urdu): 0.7746
+Similarity (Roman Urdu): 0.8944
+KALYXIRA MEIN URDU AUR ROMAN URDU DONO CHALTE HAIN
+Roman Urdu words: 9
+wrote -> out/urdu_line.txt
+Read back unchanged: true

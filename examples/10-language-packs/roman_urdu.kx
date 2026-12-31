@@ -1,0 +1,20 @@
+mode roman-urdu
+# Roman Urdu language pack: the same program with Roman Urdu keywords
+hunar grade leta marks
+    chuno marks
+        80 ya zyada: give "A"
+        60 ya zyada: give "B"
+        40 ya zyada: give "C"
+        baqi: give "Fail"
+
+khana students <- ["Ayesha", "Bilal", "Hamza", "Sana"]
+khana marks <- [92, 74, 58, 35]
+
+har 0 tak 3 bataur i
+    khana g <- grade(get(marks, i))
+    khana name <- get(students, i)
+    khana m <- get(marks, i)
+    dikhao "{name}: {m} marks, grade {g}"
+
+khana avg <- mean(marks)
+dikhao "Average marks: {avg}"

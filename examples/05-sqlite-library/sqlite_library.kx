@@ -1,0 +1,42 @@
+# A small library catalogue in SQLite, built in (no database server needed)
+db = open_db(":memory:")
+sql(db, "CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT, author TEXT, language TEXT, year INTEGER, copies INTEGER)")
+sql(db, "CREATE TABLE loans (book_id INTEGER, member TEXT, days INTEGER)")
+
+books = [
+    {title: "Raja Gidh", author: "Bano Qudsia", language: "Urdu", year: 1981, copies: 3},
+    {title: "Aangan", author: "Khadija Mastoor", language: "Urdu", year: 1962, copies: 2},
+    {title: "The Reluctant Fundamentalist", author: "Mohsin Hamid", language: "English", year: 2007, copies: 4},
+    {title: "Moth Smoke", author: "Mohsin Hamid", language: "English", year: 2000, copies: 1},
+    {title: "Udaas Naslain", author: "Abdullah Hussain", language: "Urdu", year: 1963, copies: 2},
+    {title: "River of Fire", author: "Qurratulain Hyder", language: "English", year: 1959, copies: 0}
+]
+for b in books
+    insert(db, "books", b)
+
+for loan in [{book_id: 1, member: "Ayesha", days: 12}, {book_id: 1, member: "Bilal", days: 5}, {book_id: 3, member: "Ayesha", days: 20}, {book_id: 5, member: "Hamza", days: 3}, {book_id: 3, member: "Sana", days: 8}]
+    insert(db, "loans", loan)
+
+print "All Urdu books, oldest first:"
+print query(db, "SELECT title, author, year FROM books WHERE language = ? ORDER BY year", ["Urdu"])
+
+print "Books per language:"
+print query(db, "SELECT language, COUNT(*) AS titles, SUM(copies) AS copies FROM books GROUP BY language ORDER BY language")
+
+print "Most borrowed books:"
+print query(db, "SELECT b.title, COUNT(l.book_id) AS loans, ROUND(AVG(l.days), 1) AS avg_days FROM books b JOIN loans l ON l.book_id = b.id GROUP BY b.id ORDER BY loans DESC, b.title")
+
+print "Members who borrowed for more than a week:"
+print query(db, "SELECT DISTINCT member FROM loans WHERE days > ? ORDER BY member", [7])
+
+# A transaction: one copy of Raja Gidh comes back
+sql(db, "BEGIN")
+sql(db, "UPDATE books SET copies = copies + 1 WHERE title = ?", ["Raja Gidh"])
+sql(db, "COMMIT")
+print "After return:"
+print query(db, "SELECT title, copies FROM books WHERE title = ?", ["Raja Gidh"])
+
+print "Out of stock:"
+print query(db, "SELECT title FROM books WHERE copies = 0")
+print "Tables:", tables(db)
+close_db(db)

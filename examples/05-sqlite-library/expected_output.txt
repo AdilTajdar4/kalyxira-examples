@@ -1,0 +1,37 @@
+All Urdu books, oldest first:
+title         | author           | year
+--------------+------------------+-----
+Aangan        | Khadija Mastoor  | 1962
+Udaas Naslain | Abdullah Hussain | 1963
+Raja Gidh     | Bano Qudsia      | 1981
+(3 rows, 3 columns)
+Books per language:
+language | titles | copies
+---------+--------+-------
+English  | 3      | 5     
+Urdu     | 3      | 7     
+(2 rows, 3 columns)
+Most borrowed books:
+title                        | loans | avg_days
+-----------------------------+-------+---------
+Raja Gidh                    | 2     | 8.5     
+The Reluctant Fundamentalist | 2     | 14      
+Udaas Naslain                | 1     | 3       
+(3 rows, 3 columns)
+Members who borrowed for more than a week:
+member
+------
+Ayesha
+Sana  
+(2 rows, 1 columns)
+After return:
+title     | copies
+----------+-------
+Raja Gidh | 4     
+(1 rows, 2 columns)
+Out of stock:
+title        
+-------------
+River of Fire
+(1 rows, 1 columns)
+Tables: ["books", "loans"]

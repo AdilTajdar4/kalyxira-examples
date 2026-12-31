@@ -1,0 +1,7 @@
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{}},"serverInfo":{"name":"kalyxira-demo-tools","version":"0.1.0"}}}
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"urdu_word_count","description":"Count the words in an Urdu or English text and list the most frequent ones.","inputSchema":{"type":"object","properties":{"text":{"type":"string","description":"The text to analyse"}},"required":["text"]}},{"name":"roman_urdu_normalize","description":"Normalize Roman Urdu spellings (e.g. achha to acha, kia to kya) to one standard form.","inputSchema":{"type":"object","properties":{"text":{"type":"string","description":"Roman Urdu text"}},"required":["text"]}},{"name":"pkr_invoice_total","description":"Add invoice lines (quantity x unit price) exactly, with no floating-point rounding.","inputSchema":{"type":"object","properties":{"lines":{"type":"array","description":"List of {quantity, unit_price}"}},"required":["lines"]}}]}}
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"words: 12; most frequent: اردو (2), زبان (2), پاکستان (1)"}]}}
+{"jsonrpc":"2.0","id":4,"result":{"content":[{"type":"text","text":"aap kaise hain? mujhe bohat acha laga, kya aap nahi aye?"}]}}
+{"jsonrpc":"2.0","id":5,"result":{"content":[{"type":"text","text":"PKR 1850.67"}]}}
+{"jsonrpc":"2.0","id":6,"error":{"code":-32602,"message":"unknown tool: translate"}}
+{"jsonrpc":"2.0","id":7,"result":{}}

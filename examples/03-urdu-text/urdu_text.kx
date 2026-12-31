@@ -1,0 +1,40 @@
+# Urdu and Roman Urdu text: Unicode words, counts, search and similarity
+cell line <- "اردو زبان پاکستان کی قومی زبان ہے۔ اردو میں لکھنا آسان ہے، اور اردو سب سمجھتے ہیں۔"
+show line
+
+cell words <- tokens(line)
+show "Words: {length(words)}"
+words then show
+
+show "Word frequency:"
+show word_freq(line)
+
+show "Top keywords:"
+show keywords(line, 3)
+
+cell docs <- ["لاہور پنجاب کا دارالحکومت ہے", "کراچی پاکستان کا سب سے بڑا شہر ہے", "اسلام آباد پاکستان کا دارالحکومت ہے", "Lahore is the capital of Punjab", "Karachi is the largest city of Pakistan"]
+skill find_lines takes lines, word
+    cell hits <- []
+    each lines as line
+        when contains(line, word)
+            push(hits, line)
+    give hits
+
+show "Lines containing دارالحکومت:"
+find_lines(docs, "دارالحکومت") then show
+show "Lines containing Karachi:"
+find_lines(docs, "Karachi") then show
+
+cell sim_ur <- similarity("مجھے چائے چاہیے", "مجھے چائے اور بسکٹ چاہیے")
+show "Similarity (Urdu): {sim_ur}"
+cell sim_ru <- similarity("aaj mausam acha hai", "aaj mausam bohat acha hai")
+show "Similarity (Roman Urdu): {sim_ru}"
+
+cell roman <- "  kalyxira mein urdu aur roman urdu dono chalte hain  "
+roman then trim then uppercase then show
+show "Roman Urdu words: {length(tokens(roman))}"
+
+line then write "out/urdu_line.txt"
+cell back <- read text "out/urdu_line.txt"
+cell same <- back is line
+show "Read back unchanged: {same}"

@@ -1,0 +1,40 @@
+Rows with a missing units value:
+Report (gaps: 2 rows, 5 columns):
+  order_id | city | category | units | unit_price
+  1005 | Karachi | Books | nothing | 850
+  1012 | Islamabad | Electronics | nothing | 9800
+column     | count | mean      | std        | min  | median | max  
+-----------+-------+-----------+------------+------+--------+------
+order_id   | 16    | 1008.5    | 4.761      | 1001 | 1008.5 | 1016 
+units      | 16    | 6.75      | 5.209      | 1    | 6      | 20   
+unit_price | 16    | 4143.125  | 5536.7243  | 290  | 850    | 15000
+revenue    | 16    | 11681.875 | 14957.1099 | 2560 | 5100   | 58800
+(4 rows, 7 columns)
+Report (by_city: 4 rows, 2 columns):
+  city | revenue
+  Islamabad | 70950
+  Karachi | 52300
+  Lahore | 44300
+  Peshawar | 19360
+Chart (by_city — revenue):
+  Islamabad | ############################## 70950
+  Karachi   | ###################### 52300
+  Lahore    | ################### 44300
+  Peshawar  | ######## 19360
+Report (by_category: 3 rows, 2 columns):
+  category | revenue
+  Electronics | 28140
+  Books | 4416.67
+  Groceries | 3942
+Report (big: 5 rows, 4 columns):
+  order_id | city | category | revenue
+  1002 | Karachi | Electronics | 25000
+  1006 | Peshawar | Electronics | 12500
+  1007 | Lahore | Electronics | 29400
+  1012 | Islamabad | Electronics | 58800
+  1013 | Karachi | Electronics | 15000
+correlation(units, revenue) -> -0.2702
+Lineage (cell by_city, v1, updates=0):
+  origin: clean
+  steps: gather by city -> total revenue -> highest revenue first
+  depends on: clean

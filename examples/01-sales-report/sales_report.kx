@@ -1,0 +1,35 @@
+# Sales report: clean a CSV, compute revenue, group by city and category
+cell orders <- open "data/orders.csv"
+
+show "Rows with a missing units value:"
+cell gaps <- orders
+    keep where units is nothing
+gaps then report
+
+cell clean <- orders
+    mend gaps with median
+    grow revenue <- units * unit_price
+
+clean then describe
+
+cell by_city <- clean
+    gather by city
+    total revenue
+    highest revenue first
+
+by_city then report
+by_city then chart bars
+
+cell by_category <- clean
+    gather by category
+    average revenue
+    highest revenue first
+by_category then report
+
+cell big <- clean
+    keep where revenue above 10000
+    pick order_id, city, category, revenue
+big then report
+
+clean then correlate units, revenue
+by_city lineage

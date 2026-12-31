@@ -1,0 +1,20 @@
+# Parallel work: count primes in several ranges at the same time
+function count_primes(job)
+    count = 0
+    for n in job[0] to job[1]
+        if is_prime(n)
+            count = count + 1
+    return count
+
+ranges = [[2, 20000], [20001, 40000], [40001, 60000], [60001, 80000], [80001, 100000]]
+counts = parallel_map(ranges, count_primes)
+
+for i, c in counts
+    print "Primes from {ranges[i][0]} to {ranges[i][1]}: {c}"
+print "Total primes below 100,000:", sum(counts)
+
+# Background jobs: start two, then collect their answers
+j1 = spawn(fn => sum(parallel_map(range(1, 1001), fn n => n * n)))
+j2 = spawn(fn => len(filter(range(2, 10000), is_prime)))
+print "Sum of squares 1..1000:", wait(j1)
+print "Primes below 10,000:", wait(j2)

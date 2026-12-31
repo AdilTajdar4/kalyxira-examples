@@ -1,0 +1,42 @@
+# Exact money maths with decimal, and big whole numbers with integer
+
+show "Plain numbers (64-bit floating point):"
+cell plain_sum <- 0.1 + 0.2
+show "0.1 + 0.2 = {plain_sum}"
+cell plain_equal <- plain_sum is 0.3
+show "Is 0.1 + 0.2 equal to 0.3? {plain_equal}"
+cell plain_gap <- (0.1 + 0.2) - 0.3
+show "(0.1 + 0.2) - 0.3 = {plain_gap}"
+
+show "Exact decimals:"
+cell exact_sum <- decimal("0.1") + decimal("0.2")
+show "0.1 + 0.2 = {exact_sum}"
+cell exact_equal <- exact_sum is decimal("0.3")
+show "Is 0.1 + 0.2 equal to 0.3? {exact_equal}"
+cell third <- decimal("1") / decimal("3") * decimal("3")
+show "1 / 3 * 3 = {third}"
+
+# A shop bill in PKR
+cell subtotal <- decimal("0")
+cell chai <- decimal("3") * decimal("149.50")
+show "Chai: 3 x 149.50 = {chai}"
+cell samosa <- decimal("6") * decimal("35.25")
+show "Samosa: 6 x 35.25 = {samosa}"
+cell biscuit <- decimal("2") * decimal("220.10")
+show "Biscuit pack: 2 x 220.10 = {biscuit}"
+cell subtotal <- chai + samosa + biscuit
+cell tax <- subtotal * decimal("0.16")
+cell total <- subtotal + tax
+show "Subtotal: PKR {subtotal}"
+show "Sales tax 16%: PKR {tax}"
+show "Total: PKR {total}"
+cell share <- total / decimal("3")
+show "Split between 3 friends: PKR {share} each"
+
+show "Big whole numbers:"
+cell power <- integer("1")
+each 1 to 100 as i
+    cell power <- power * integer("2")
+show "2^100 = {power}"
+cell big <- integer("9007199254740993") + integer("1")
+show "9007199254740993 + 1 = {big}"

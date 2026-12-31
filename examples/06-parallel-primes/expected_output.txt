@@ -1,0 +1,8 @@
+Primes from 2 to 20000: 2262
+Primes from 20001 to 40000: 1941
+Primes from 40001 to 60000: 1854
+Primes from 60001 to 80000: 1780
+Primes from 80001 to 100000: 1755
+Total primes below 100,000: 9592
+Sum of squares 1..1000: 333833500
+Primes below 10,000: 1229

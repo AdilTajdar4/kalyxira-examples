@@ -1,0 +1,5 @@
+Ayesha: 92 marks, grade A
+Bilal: 74 marks, grade B
+Hamza: 58 marks, grade C
+Sana: 35 marks, grade Fail
+Average marks: 64.75

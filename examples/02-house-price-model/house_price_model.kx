@@ -1,0 +1,19 @@
+# Predict house prices with a built-in mind, check it on held-out rows, explain it
+cell houses <- open "data/houses.csv"
+houses then describe
+
+mind prices <- houses
+    learns price_lakh
+    sees size_sqft, bedrooms, age_years, distance_km
+
+prices ask price_lakh with size_sqft 1500, bedrooms 3, age_years 5, distance_km 8
+prices ask price_lakh with size_sqft 2400, bedrooms 4, age_years 20, distance_km 15
+prices trust
+prices why
+
+guard prices trust above 80%
+guard prices trust above 99% or warn "A 99% target is too strict for this data, continuing"
+
+prices keep "out/prices.kxm"
+load mind saved <- "out/prices.kxm"
+saved ask price_lakh with size_sqft 1500, bedrooms 3, age_years 5, distance_km 8

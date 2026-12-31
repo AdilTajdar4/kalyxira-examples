@@ -1,0 +1,18 @@
+skill grade takes marks
+    when marks
+        80 or more: give "A"
+        60 or more: give "B"
+        40 or more: give "C"
+        otherwise: give "Fail"
+
+cell students <- ["Ayesha", "Bilal", "Hamza", "Sana"]
+cell marks <- [92, 74, 58, 35]
+
+each 0 to 3 as i
+    cell g <- grade(get(marks, i))
+    cell name <- get(students, i)
+    cell m <- get(marks, i)
+    show "{name}: {m} marks, grade {g}"
+
+cell avg <- mean(marks)
+show "Average marks: {avg}"

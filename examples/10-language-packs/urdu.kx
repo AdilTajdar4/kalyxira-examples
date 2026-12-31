@@ -1,0 +1,20 @@
+mode urdu
+# Urdu language pack: the same program with Urdu keywords
+ہنر grade لیتا marks
+    چنو marks
+        80 یا زیادہ: give "A"
+        60 یا زیادہ: give "B"
+        40 یا زیادہ: give "C"
+        باقی: give "Fail"
+
+خانہ students <- ["Ayesha", "Bilal", "Hamza", "Sana"]
+خانہ marks <- [92, 74, 58, 35]
+
+ہر 0 تک 3 بطور i
+    خانہ g <- grade(get(marks, i))
+    خانہ name <- get(students, i)
+    خانہ m <- get(marks, i)
+    دکھاؤ "{name}: {m} marks, grade {g}"
+
+خانہ avg <- mean(marks)
+دکھاؤ "Average marks: {avg}"

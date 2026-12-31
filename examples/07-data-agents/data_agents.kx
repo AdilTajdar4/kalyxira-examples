@@ -1,0 +1,15 @@
+# Offline data agents: ask questions about a table in plain English
+cell orders <- open "data/orders.csv"
+    mend gaps with median
+    grow revenue <- units * unit_price
+
+agent analyst <- orders
+    can chart, report
+
+analyst do "Find the weakest city"
+analyst do "Find the strongest city"
+
+agent reviewer <- orders
+    can report
+
+team analyst and reviewer do "Find the strongest city"

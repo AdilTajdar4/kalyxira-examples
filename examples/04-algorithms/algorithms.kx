@@ -1,0 +1,97 @@
+# Classic algorithms written with functions, recursion and loops (classic Kalyxira syntax)
+
+# Recursion
+function factorial(n)
+    if n <= 1
+        return 1
+    return n * factorial(n - 1)
+
+function fibonacci(n)
+    if n <= 1
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+print "factorial(10) =", factorial(10)
+fibs = []
+for i in 1 to 12
+    push(fibs, fibonacci(i))
+print "fibonacci 1..12 =", fibs
+
+# Greatest common divisor (Euclid)
+function gcd(a, b)
+    if b == 0
+        return a
+    return gcd(b, a % b)
+print "gcd(1071, 462) =", gcd(1071, 462)
+
+# Sieve of Eratosthenes
+function primes_up_to(limit)
+    sieve = []
+    for i in 0 to limit
+        push(sieve, true)
+    found = []
+    for p in 2 to limit
+        if sieve[p]
+            push(found, p)
+            m = p * p
+            while m <= limit
+                sieve[m] = false
+                m = m + p
+    return found
+
+primes = primes_up_to(60)
+print "Primes up to 60:", primes
+print "Count:", len(primes)
+
+# Binary search on a sorted list (positions start at 0)
+function binary_search(items, target)
+    low = 0
+    high = len(items) - 1
+    while low <= high
+        mid = floor((low + high) / 2)
+        if items[mid] == target
+            return mid
+        if items[mid] < target
+            low = mid + 1
+        else
+            high = mid - 1
+    return -1
+
+sorted_nums = [3, 8, 14, 21, 27, 35, 42, 56, 63, 70]
+print "binary_search for 42 -> index", binary_search(sorted_nums, 42)
+print "binary_search for 22 -> index", binary_search(sorted_nums, 22)
+
+# Quicksort
+function quicksort(items)
+    if len(items) <= 1
+        return items
+    pivot = items[0]
+    smaller = []
+    larger = []
+    for i in 1 to len(items) - 1
+        if items[i] < pivot
+            push(smaller, items[i])
+        else
+            push(larger, items[i])
+    result = quicksort(smaller)
+    push(result, pivot)
+    for x in quicksort(larger)
+        push(result, x)
+    return result
+
+messy = [29, 4, 71, 15, 8, 42, 23, 4, 16]
+print "quicksort:", quicksort(messy)
+
+# Collatz sequence
+function collatz(n)
+    seq = [n]
+    while n != 1
+        if n % 2 == 0
+            n = n / 2
+        else
+            n = 3 * n + 1
+        push(seq, n)
+    return seq
+
+c = collatz(27)
+print "collatz(27):", len(c) - 1, "steps, highest value", max(c)

@@ -1,0 +1,33 @@
+[analyst] task: Find the weakest city (tools: chart, report)
+  finding: weakest city is Peshawar (total revenue = 19360)
+Report (orders by city: 4 rows, 2 columns):
+  city | revenue
+  Lahore | 44300
+  Karachi | 52300
+  Islamabad | 70950
+  Peshawar | 19360
+[analyst] task: Find the strongest city (tools: chart, report)
+  finding: strongest city is Islamabad (total revenue = 70950)
+Report (orders by city: 4 rows, 2 columns):
+  city | revenue
+  Lahore | 44300
+  Karachi | 52300
+  Islamabad | 70950
+  Peshawar | 19360
+[team analyst + reviewer] collaborating on: Find the strongest city
+[analyst] task: Find the strongest city (tools: chart, report)
+  finding: strongest city is Islamabad (total revenue = 70950)
+Report (orders by city: 4 rows, 2 columns):
+  city | revenue
+  Lahore | 44300
+  Karachi | 52300
+  Islamabad | 70950
+  Peshawar | 19360
+[reviewer] task: Find the strongest city (tools: report)
+  finding: strongest city is Islamabad (total revenue = 70950)
+Report (orders by city: 4 rows, 2 columns):
+  city | revenue
+  Lahore | 44300
+  Karachi | 52300
+  Islamabad | 70950
+  Peshawar | 19360

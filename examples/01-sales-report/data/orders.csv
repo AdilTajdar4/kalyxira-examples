@@ -1,0 +1,17 @@
+order_id,city,category,units,unit_price
+1001,Lahore,Books,4,850
+1002,Karachi,Electronics,2,12500
+1003,Islamabad,Books,7,850
+1004,Lahore,Groceries,12,320
+1005,Karachi,Books,,850
+1006,Peshawar,Electronics,1,12500
+1007,Lahore,Electronics,3,9800
+1008,Islamabad,Groceries,20,310
+1009,Karachi,Groceries,15,300
+1010,Peshawar,Books,5,850
+1011,Lahore,Books,6,850
+1012,Islamabad,Electronics,,9800
+1013,Karachi,Electronics,1,15000
+1014,Peshawar,Groceries,9,290
+1015,Lahore,Groceries,8,320
+1016,Karachi,Books,3,900
